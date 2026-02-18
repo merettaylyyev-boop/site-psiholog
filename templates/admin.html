@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guga AI — Административная панель</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-body">
+
+<!-- Шапка админки -->
+<header class="admin-header">
+    <div class="admin-header-inner">
+        <div class="admin-logo">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="13" stroke="white" stroke-width="1.5"/>
+                <path d="M8 14 C8 10, 12 7, 14 10 C16 7, 20 10, 20 14 C20 18, 14 21, 14 21 C14 21, 8 18, 8 14Z" fill="white"/>
+                <circle cx="14" cy="11" r="2" fill="#1a1a2e"/>
+            </svg>
+            <span>Guga AI</span>
+            <span class="admin-badge">Admin</span>
+        </div>
+        <div class="admin-header-right">
+            <a href="/" class="admin-link-btn" target="_blank">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1h6v6M13 1L6 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M6 3H2a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                Сайт
+            </a>
+            <a href="/admin/logout" class="admin-logout-btn">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9 10v1.5A1.5 1.5 0 017.5 13h-5A1.5 1.5 0 011 11.5v-9A1.5 1.5 0 012.5 1h5A1.5 1.5 0 019 2.5V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M11 9l2-2-2-2M6 7h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Выйти
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="admin-layout">
+
+    <!-- Сайдбар -->
+    <aside class="admin-sidebar">
+        <nav class="admin-nav">
+            <a href="#stats" class="admin-nav-item active" onclick="showSection('stats', this)">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 12V8M6 12V4M10 12V6M14 12V2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Статистика
+            </a>
+            <a href="#analyses" class="admin-nav-item" onclick="showSection('analyses', this)">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Анализы
+            </a>
+            <a href="#settings" class="admin-nav-item" onclick="showSection('settings', this)">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.2 3.2l1 1M11.8 11.8l1 1M3.2 12.8l1-1M11.8 4.2l1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                Настройки
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="admin-main">
+
+        <!-- Статистика -->
+        <div id="section-stats" class="admin-section active">
+            <div class="admin-page-title">
+                <h1>Обзор</h1>
+                <p>Статистика использования Guga AI</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-blue">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 10h14M3 6h14M3 14h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ total_count }}</div>
+                        <div class="stat-label">Всего анализов</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-green">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10 6v5l3 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ today_count }}</div>
+                        <div class="stat-label">За последние 24 часа</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-purple">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M2 17c0-3.3 2.7-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M14 12v6M11 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ unique_ips }}</div>
+                        <div class="stat-label">Уникальных IP</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Топ IP -->
+            {% if top_ips %}
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3 class="admin-card-title">Топ IP-адресов</h3>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>IP-адрес</th>
+                                <th>Запросов</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ip in top_ips %}
+                            <tr>
+                                <td><code class="ip-code">{{ ip.ip_address }}</code></td>
+                                <td><span class="count-badge">{{ ip.cnt }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Анализы -->
+        <div id="section-analyses" class="admin-section">
+            <div class="admin-page-title">
+                <h1>Анализы пользователей</h1>
+                <p>Все выполненные анализы</p>
+            </div>
+
+            {% if analyses %}
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3 class="admin-card-title">
+                        Список анализов
+                        <span class="count-badge">{{ analyses|length }}</span>
+                    </h3>
+                    <form method="POST" action="/admin/delete-all"
+                          onsubmit="return confirm('Удалить все анализы? Это действие необратимо.')">
+                        <button type="submit" class="btn-danger-sm">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M2 3.5h10M4.5 3.5V2.5a.5.5 0 01.5-.5h3a.5.5 0 01.5.5v1M5.5 6v4.5M8.5 6v4.5M3 3.5l.5 8a.5.5 0 00.5.5h6a.5.5 0 00.5-.5l.5-8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Удалить все
+                        </button>
+                    </form>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>IP-адрес</th>
+                                <th>Дата</th>
+                                <th>Превью текста</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in analyses %}
+                            <tr>
+                                <td><span class="id-badge">#{{ a.id }}</span></td>
+                                <td><code class="ip-code">{{ a.ip_address }}</code></td>
+                                <td class="date-cell">{{ a.created_at }}</td>
+                                <td class="preview-cell">{{ a.preview }}...</td>
+                                <td>
+                                    <div class="action-btns">
+                                        <a href="/admin/view/{{ a.id }}" class="btn-view-sm">
+                                            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                                <path d="M1 6.5C1 6.5 3 2 6.5 2S12 6.5 12 6.5 10 11 6.5 11 1 6.5 1 6.5z" stroke="currentColor" stroke-width="1.3"/>
+                                                <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.3"/>
+                                            </svg>
+                                            Просмотр
+                                        </a>
+                                        <form method="POST" action="/admin/delete/{{ a.id }}"
+                                              onsubmit="return confirm('Удалить этот анализ?')" style="display:inline">
+                                            <button type="submit" class="btn-del-sm">
+                                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                                    <path d="M1.5 3h10M4 3V2a.5.5 0 01.5-.5h4A.5.5 0 019 2v1M5 5.5V9M8 5.5V9M2.5 3l.5 7.5a.5.5 0 00.5.5h6a.5.5 0 00.5-.5L11 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                                                </svg>
+                                                Удалить
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="admin-empty">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect x="8" y="8" width="32" height="32" rx="4" stroke="#d1d5db" stroke-width="1.5"/>
+                    <path d="M16 18h16M16 24h16M16 30h10" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <p>Анализов пока нет</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Настройки -->
+        <div id="section-settings" class="admin-section">
+            <div class="admin-page-title">
+                <h1>Настройки</h1>
+                <p>Управление сервисом</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3 class="admin-card-title">Режим обслуживания</h3>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Maintenance Mode</div>
+                        <div class="setting-desc">Когда включён, пользователи видят страницу технического обслуживания. Администратор по-прежнему имеет доступ к сайту.</div>
+                    </div>
+                    <form method="POST" action="/admin/toggle-maintenance">
+                        <button type="submit"
+                            class="toggle-btn {% if maintenance %}toggle-btn--on{% endif %}">
+                            <span class="toggle-thumb"></span>
+                        </button>
+                    </form>
+                </div>
+                <div class="maintenance-status">
+                    Текущий статус:
+                    {% if maintenance %}
+                    <span class="status-badge status-badge--on">Включён</span>
+                    {% else %}
+                    <span class="status-badge status-badge--off">Выключен</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3 class="admin-card-title">Информация о системе</h3>
+                </div>
+                <div class="sys-info-grid">
+                    <div class="sys-info-row">
+                        <span class="sys-info-key">Лимит запросов</span>
+                        <span class="sys-info-val">5 в минуту / IP</span>
+                    </div>
+                    <div class="sys-info-row">
+                        <span class="sys-info-key">Макс. длина текста</span>
+                        <span class="sys-info-val">5000 символов</span>
+                    </div>
+                    <div class="sys-info-row">
+                        <span class="sys-info-key">Модель AI</span>
+                        <span class="sys-info-val">openai/gpt-4o-mini</span>
+                    </div>
+                    <div class="sys-info-row">
+                        <span class="sys-info-key">База данных</span>
+                        <span class="sys-info-val">SQLite</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+// Переключение разделов сайдбара
+function showSection(name, el) {
+    // Скрыть все секции
+    document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".admin-nav-item").forEach(a => a.classList.remove("active"));
+
+    // Показать нужную
+    document.getElementById("section-" + name).classList.add("active");
+    el.classList.add("active");
+
+    return false; // Отменить переход по href
+}
+</script>
+
+</body>
+</html>

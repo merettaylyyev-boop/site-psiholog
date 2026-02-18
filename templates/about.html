@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О сервисе — Guga AI</title>
+    <meta name="description" content="Guga AI — сервис анализа личности по тексту с помощью искусственного интеллекта.">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a href="/" class="logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="13" stroke="#1a1a2e" stroke-width="1.5"/>
+                <path d="M8 14 C8 10, 12 7, 14 10 C16 7, 20 10, 20 14 C20 18, 14 21, 14 21 C14 21, 8 18, 8 14Z" fill="#1a1a2e"/>
+                <circle cx="14" cy="11" r="2" fill="white"/>
+            </svg>
+            <span class="logo-text">Guga AI</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Анализ</a>
+            <a href="/about" class="nav-link active">О сервисе</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Герой -->
+<section class="about-hero">
+    <div class="container">
+        <div class="section-label">О проекте</div>
+        <h1 class="about-hero-title">Что такое Guga AI</h1>
+        <p class="about-hero-desc">
+            Guga AI — это инструмент для глубокого анализа личности через призму написанного текста. Мы применяем современные языковые модели, чтобы помочь вам лучше понять себя.
+        </p>
+    </div>
+</section>
+
+<!-- Принципы -->
+<section class="about-principles">
+    <div class="container">
+        <div class="principles-grid">
+
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 4C9.6 4 6 7.6 6 12c0 3 1.6 5.6 4 7.1V22h8v-2.9c2.4-1.5 4-4.1 4-7.1 0-4.4-3.6-8-8-8z" stroke="#1a1a2e" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M10 22v1.5a1 1 0 001 1h6a1 1 0 001-1V22" stroke="#1a1a2e" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h3 class="principle-title">Глубина анализа</h3>
+                <p class="principle-desc">Мы исследуем семантику, синтаксис, эмоциональный окрас и когнитивные паттерны, скрытые в вашем тексте.</p>
+            </div>
+
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="4" y="4" width="20" height="20" rx="4" stroke="#1a1a2e" stroke-width="1.5"/>
+                        <path d="M10 14l3 3 5-5" stroke="#1a1a2e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="principle-title">Точность</h3>
+                <p class="principle-desc">Используем передовые языковые модели с тщательно проработанными промптами для получения достоверных инсайтов.</p>
+            </div>
+
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 4l2.8 7.6L24 12l-6 5.6 1.8 7.4L14 21.4 8.2 25 10 17.6 4 12l7.2-.4L14 4z" stroke="#1a1a2e" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="principle-title">Ценность</h3>
+                <p class="principle-desc">Каждый отчёт содержит практические рекомендации и конкретные инсайты, применимые в реальной жизни.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Что анализируется -->
+<section class="about-analysis">
+    <div class="container">
+        <div class="about-analysis-inner">
+            <div class="about-analysis-text">
+                <div class="section-label">Методология</div>
+                <h2 class="section-title" style="text-align:left;">Что мы анализируем</h2>
+                <p class="about-body-text">
+                    Анализ строится на шести ключевых измерениях личности, каждое из которых раскрывает уникальный аспект вашей психологии через способ самовыражения в тексте.
+                </p>
+
+                <div class="analysis-features">
+                    <div class="analysis-feature">
+                        <div class="feature-dot feature-dot--blue"></div>
+                        <span>Когнитивный стиль и способ мышления</span>
+                    </div>
+                    <div class="analysis-feature">
+                        <div class="feature-dot feature-dot--purple"></div>
+                        <span>Выраженные личностные черты с оценкой</span>
+                    </div>
+                    <div class="analysis-feature">
+                        <div class="feature-dot feature-dot--green"></div>
+                        <span>Ключевые сильные стороны</span>
+                    </div>
+                    <div class="analysis-feature">
+                        <div class="feature-dot feature-dot--amber"></div>
+                        <span>Области для развития</span>
+                    </div>
+                    <div class="analysis-feature">
+                        <div class="feature-dot feature-dot--rose"></div>
+                        <span>Скрытые мотивации и ценности</span>
+                    </div>
+                    <div class="analysis-feature">
+                        <div class="feature-dot feature-dot--teal"></div>
+                        <span>Персональные рекомендации</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-analysis-visual">
+                <svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Фон -->
+                    <circle cx="170" cy="170" r="160" fill="#f8f9fa"/>
+
+                    <!-- Кольца -->
+                    <circle cx="170" cy="170" r="130" stroke="#e5e7eb" stroke-width="1"/>
+                    <circle cx="170" cy="170" r="90"  stroke="#e5e7eb" stroke-width="1"/>
+                    <circle cx="170" cy="170" r="50"  stroke="#e5e7eb" stroke-width="1"/>
+
+                    <!-- Линии-оси -->
+                    <line x1="170" y1="40" x2="170" y2="300" stroke="#e5e7eb" stroke-width="1"/>
+                    <line x1="40" y1="170" x2="300" y2="170" stroke="#e5e7eb" stroke-width="1"/>
+                    <line x1="75" y1="75" x2="265" y2="265" stroke="#e5e7eb" stroke-width="1"/>
+                    <line x1="265" y1="75" x2="75" y2="265" stroke="#e5e7eb" stroke-width="1"/>
+
+                    <!-- Паттерн -->
+                    <polygon points="170,60 240,110 240,230 170,280 100,230 100,110"
+                        fill="#1a1a2e" fill-opacity="0.06" stroke="#1a1a2e" stroke-width="1.5"/>
+
+                    <!-- Центр -->
+                    <circle cx="170" cy="170" r="12" fill="#1a1a2e"/>
+                    <circle cx="170" cy="170" r="7" fill="white"/>
+
+                    <!-- Точки на осях -->
+                    <circle cx="170" cy="60"  r="5" fill="#1a1a2e"/>
+                    <circle cx="240" cy="110" r="5" fill="#1a1a2e"/>
+                    <circle cx="240" cy="230" r="5" fill="#1a1a2e"/>
+                    <circle cx="170" cy="280" r="5" fill="#1a1a2e"/>
+                    <circle cx="100" cy="230" r="5" fill="#1a1a2e"/>
+                    <circle cx="100" cy="110" r="5" fill="#1a1a2e"/>
+
+                    <!-- Лейблы -->
+                    <text x="170" y="44" text-anchor="middle" font-family="Inter" font-size="11" fill="#6b7280">Когниция</text>
+                    <text x="258" y="108" font-family="Inter" font-size="11" fill="#6b7280">Черты</text>
+                    <text x="248" y="238" font-family="Inter" font-size="11" fill="#6b7280">Силы</text>
+                    <text x="158" y="300" text-anchor="middle" font-family="Inter" font-size="11" fill="#6b7280">Слабости</text>
+                    <text x="32" y="238" font-family="Inter" font-size="11" fill="#6b7280">Мотивы</text>
+                    <text x="22" y="108" font-family="Inter" font-size="11" fill="#6b7280">Советы</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Предупреждение -->
+<section class="about-disclaimer">
+    <div class="container">
+        <div class="disclaimer-card">
+            <div class="disclaimer-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="disclaimer-text">
+                <h4>Ознакомительный характер</h4>
+                <p>Анализ, предоставляемый Guga AI, носит исключительно ознакомительный характер и не является профессиональным психологическим диагнозом. Для получения профессиональной помощи обратитесь к квалифицированному специалисту.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="about-cta">
+    <div class="container" style="text-align:center;">
+        <h2 class="section-title">Готовы узнать себя лучше?</h2>
+        <p class="section-subtitle">Начните анализ прямо сейчас. Это займёт меньше минуты.</p>
+        <a href="/" class="btn-primary" style="display:inline-flex;">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 3l4.5 4.5-4.5 4.5M4 7.5h9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Начать анализ
+        </a>
+    </div>
+</section>
+
+<!-- Футер -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <a href="/" class="logo">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" stroke="#6b7280" stroke-width="1.5"/>
+                    <path d="M8 14 C8 10, 12 7, 14 10 C16 7, 20 10, 20 14 C20 18, 14 21, 14 21 C14 21, 8 18, 8 14Z" fill="#6b7280"/>
+                    <circle cx="14" cy="11" r="2" fill="white"/>
+                </svg>
+                <span class="logo-text footer-logo-text">Guga AI</span>
+            </a>
+            <p class="footer-tagline">Познайте себя через анализ текста</p>
+        </div>
+        <div class="footer-links-group">
+            <div class="footer-col">
+                <h4 class="footer-col-title">Навигация</h4>
+                <a href="/" class="footer-link">Главная</a>
+                <a href="/about" class="footer-link">О сервисе</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-col-title">Контакты</h4>
+                <a href="mailto:hello@guga-ai.com" class="footer-link">hello@guga-ai.com</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p class="footer-copy">2024 Guga AI. Анализ носит ознакомительный характер.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

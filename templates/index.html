@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guga AI — Анализ личности по тексту</title>
+    <meta name="description" content="Guga AI анализирует вашу личность по тексту с помощью искусственного интеллекта. Когнитивный стиль, черты характера, мотивации и рекомендации.">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a href="/" class="logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="13" stroke="#1a1a2e" stroke-width="1.5"/>
+                <path d="M8 14 C8 10, 12 7, 14 10 C16 7, 20 10, 20 14 C20 18, 14 21, 14 21 C14 21, 8 18, 8 14Z" fill="#1a1a2e"/>
+                <circle cx="14" cy="11" r="2" fill="white"/>
+            </svg>
+            <span class="logo-text">Guga AI</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">Анализ</a>
+            <a href="/about" class="nav-link">О сервисе</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Герой секция -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1L8.8 5.2L13.5 5.6L10.1 8.5L11.1 13L7 10.5L2.9 13L3.9 8.5L0.5 5.6L5.2 5.2L7 1Z" fill="#1a1a2e"/>
+            </svg>
+            <span>Анализ на основе AI</span>
+        </div>
+        <h1 class="hero-title">
+            Познайте себя<br>
+            <span class="hero-title-accent">через текст</span>
+        </h1>
+        <p class="hero-subtitle">
+            Guga AI анализирует стиль вашего письма и раскрывает когнитивные паттерны, личностные черты, скрытые мотивации и сильные стороны.
+        </p>
+    </div>
+</section>
+
+<!-- Форма анализа -->
+<section class="analysis-section">
+    <div class="container">
+        <div class="analysis-card">
+            <div class="analysis-card-header">
+                <h2 class="analysis-card-title">Введите текст для анализа</h2>
+                <p class="analysis-card-subtitle">Напишите или вставьте любой текст, написанный вами: письмо, пост, статья, дневниковая запись. Минимум 50 символов.</p>
+            </div>
+
+            <!-- Форма -->
+            <div class="form-group">
+                <textarea
+                    id="analysisText"
+                    class="text-input"
+                    placeholder="Вставьте или напишите ваш текст здесь..."
+                    maxlength="5000"
+                    rows="8"
+                ></textarea>
+                <div class="text-meta">
+                    <span class="char-counter">
+                        <span id="charCount">0</span> / 5000 символов
+                    </span>
+                    <span class="char-hint">Минимум 50 символов</span>
+                </div>
+            </div>
+
+            <!-- Кнопка -->
+            <button class="btn-primary" id="analyzeBtn" onclick="startAnalysis()">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M6 9h6M9 6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Анализировать
+            </button>
+
+            <!-- Индикатор загрузки -->
+            <div class="loading-state" id="loadingState" style="display:none;">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Анализируем ваш текст...</p>
+                <p class="loading-subtext">Обычно занимает 15-30 секунд</p>
+            </div>
+
+            <!-- Ошибка -->
+            <div class="error-banner" id="errorBanner" style="display:none;">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M9 5.5v4M9 12.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span id="errorText"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Результаты анализа -->
+<section class="results-section" id="resultsSection" style="display:none;">
+    <div class="container">
+
+        <!-- Заголовок результатов -->
+        <div class="results-header">
+            <h2 class="results-title">Результаты анализа</h2>
+            <div class="results-actions">
+                <button class="btn-secondary" onclick="copyResult()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="5.5" y="5.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10.5 5.5V3.5A1.5 1.5 0 009 2H3.5A1.5 1.5 0 002 3.5V9A1.5 1.5 0 003.5 10.5H5.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    Скопировать
+                </button>
+                <button class="btn-secondary" onclick="downloadPDF()" id="pdfBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Скачать PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Резюме -->
+        <div class="summary-card" id="summaryCard"></div>
+
+        <!-- Сетка результатов -->
+        <div class="results-grid" id="resultsGrid"></div>
+
+        <!-- Кнопка нового анализа -->
+        <div class="new-analysis-wrap">
+            <button class="btn-outline" onclick="resetAnalysis()">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 8a6 6 0 0111.3-2.8M14 8a6 6 0 01-11.3 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M13 2v3.5H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Новый анализ
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Как это работает -->
+<section class="how-section">
+    <div class="container">
+        <div class="section-label">Процесс</div>
+        <h2 class="section-title">Как работает Guga AI</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 20h9" stroke="#1a1a2e" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke="#1a1a2e" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="step-title">Введите текст</h3>
+                <p class="step-desc">Вставьте любой написанный вами текст: письмо, пост в социальной сети, статью или личную запись</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="9" stroke="#1a1a2e" stroke-width="1.5"/>
+                        <path d="M9 12l2 2 4-4" stroke="#1a1a2e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="step-title">AI анализирует</h3>
+                <p class="step-desc">Продвинутая языковая модель исследует семантику, структуру и паттерны вашего текста</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke="#1a1a2e" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="step-title">Получите отчёт</h3>
+                <p class="step-desc">Подробный структурированный отчёт с личностными инсайтами, рекомендациями и скрытыми мотивациями</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Уведомление о копировании -->
+<div class="toast" id="toast"></div>
+
+<!-- Футер -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <a href="/" class="logo">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" stroke="#6b7280" stroke-width="1.5"/>
+                    <path d="M8 14 C8 10, 12 7, 14 10 C16 7, 20 10, 20 14 C20 18, 14 21, 14 21 C14 21, 8 18, 8 14Z" fill="#6b7280"/>
+                    <circle cx="14" cy="11" r="2" fill="white"/>
+                </svg>
+                <span class="logo-text footer-logo-text">Guga AI</span>
+            </a>
+            <p class="footer-tagline">Познайте себя через анализ текста</p>
+        </div>
+        <div class="footer-links-group">
+            <div class="footer-col">
+                <h4 class="footer-col-title">Навигация</h4>
+                <a href="/" class="footer-link">Главная</a>
+                <a href="/about" class="footer-link">О сервисе</a>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-col-title">Контакты</h4>
+                <a href="mailto:hello@guga-ai.com" class="footer-link">hello@guga-ai.com</a>
+                <a href="#" class="footer-link">Поддержка</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p class="footer-copy">2024 Guga AI. Анализ носит ознакомительный характер.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ──────────────────────────────────────────────
+// Guga AI — Frontend Logic
+// ──────────────────────────────────────────────
+
+let currentResult   = null;
+let currentAnalysisId = null;
+let currentInputText  = "";
+
+// Счётчик символов
+document.getElementById("analysisText").addEventListener("input", function() {
+    const len = this.value.length;
+    document.getElementById("charCount").textContent = len;
+
+    const counter = document.querySelector(".char-counter");
+    if (len < 50) {
+        counter.classList.add("warn");
+    } else {
+        counter.classList.remove("warn");
+    }
+});
+
+// Запуск анализа
+async function startAnalysis() {
+    const text = document.getElementById("analysisText").value.trim();
+
+    // Валидация на фронте
+    if (!text) {
+        showError("Введите текст для анализа.");
+        return;
+    }
+    if (text.length < 50) {
+        showError("Текст слишком короткий. Минимум 50 символов.");
+        return;
+    }
+
+    // Показать загрузку
+    hideError();
+    setLoading(true);
+    hideResults();
+    currentInputText = text;
+
+    try {
+        const response = await fetch("/api/analyze", {
+            method:  "POST",
+            headers: {"Content-Type": "application/json"},
+            body:    JSON.stringify({text: text})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+            throw new Error(data.error || "Ошибка сервера.");
+        }
+
+        currentResult     = data.result;
+        currentAnalysisId = data.analysis_id;
+        renderResults(data.result);
+
+    } catch (err) {
+        showError(err.message || "Произошла ошибка. Попробуйте позже.");
+    } finally {
+        setLoading(false);
+    }
+}
+
+// Состояние загрузки
+function setLoading(state) {
+    document.getElementById("loadingState").style.display = state ? "flex" : "none";
+    document.getElementById("analyzeBtn").disabled        = state;
+    document.getElementById("analyzeBtn").style.opacity  = state ? "0.6" : "1";
+}
+
+// Показать ошибку
+function showError(msg) {
+    const banner = document.getElementById("errorBanner");
+    document.getElementById("errorText").textContent = msg;
+    banner.style.display = "flex";
+}
+
+function hideError() {
+    document.getElementById("errorBanner").style.display = "none";
+}
+
+// Скрыть результаты
+function hideResults() {
+    document.getElementById("resultsSection").style.display = "none";
+}
+
+// ── Рендер результатов ─────────────────────────────────────
+function renderResults(result) {
+    // Резюме
+    if (result.summary) {
+        document.getElementById("summaryCard").innerHTML = `
+            <div class="summary-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2L12.2 7.2L18 7.6L13.6 11.5L15 17L10 14L5 17L6.4 11.5L2 7.6L7.8 7.2L10 2Z" fill="#1a1a2e"/>
+                </svg>
+            </div>
+            <div class="summary-content">
+                <div class="summary-label">Общее резюме</div>
+                <p class="summary-text">${escapeHtml(result.summary)}</p>
+            </div>
+        `;
+    }
+
+    // Сетка блоков
+    const grid = document.getElementById("resultsGrid");
+    grid.innerHTML = "";
+
+    const sections = [
+        {key: "cognitive_style",     icon: cognitiveIcon(),    color: "blue"},
+        {key: "personality_traits",  icon: traitsIcon(),       color: "purple"},
+        {key: "strengths",           icon: strengthsIcon(),    color: "green"},
+        {key: "weaknesses",          icon: weaknessesIcon(),   color: "amber"},
+        {key: "hidden_motivations",  icon: motivationsIcon(),  color: "rose"},
+        {key: "recommendations",     icon: recommendIcon(),    color: "teal"}
+    ];
+
+    sections.forEach(sec => {
+        if (!result[sec.key]) return;
+        const card = buildCard(result[sec.key], sec.icon, sec.color);
+        grid.appendChild(card);
+    });
+
+    // Показать секцию
+    document.getElementById("resultsSection").style.display = "block";
+    document.getElementById("resultsSection").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+// Построить карточку
+function buildCard(section, icon, color) {
+    const card = document.createElement("div");
+    card.className = `result-card result-card--${color}`;
+
+    let content = `
+        <div class="result-card-header">
+            <div class="result-card-icon result-card-icon--${color}">${icon}</div>
+            <h3 class="result-card-title">${escapeHtml(section.title || "")}</h3>
+        </div>
+    `;
+
+    // Описание
+    if (section.description) {
+        content += `<p class="result-card-desc">${escapeHtml(section.description)}</p>`;
+    }
+
+    // Ключевые слова
+    if (section.keywords && section.keywords.length) {
+        content += `<div class="keyword-tags">`;
+        section.keywords.forEach(kw => {
+            content += `<span class="keyword-tag">${escapeHtml(kw)}</span>`;
+        });
+        content += `</div>`;
+    }
+
+    // Черты личности с прогресс-барами
+    if (section.traits && section.traits.length) {
+        content += `<div class="traits-list">`;
+        section.traits.forEach(trait => {
+            content += `
+                <div class="trait-item">
+                    <div class="trait-header">
+                        <span class="trait-name">${escapeHtml(trait.name)}</span>
+                        <span class="trait-value">${trait.level}%</span>
+                    </div>
+                    <div class="trait-bar">
+                        <div class="trait-fill" style="width: 0%" data-width="${trait.level}%"></div>
+                    </div>
+                </div>
+            `;
+        });
+        content += `</div>`;
+    }
+
+    // Список элементов (сильные/слабые/рекомендации)
+    if (section.items && section.items.length) {
+        content += `<div class="items-list">`;
+        section.items.forEach(item => {
+            content += `
+                <div class="list-item">
+                    <div class="list-item-dot"></div>
+                    <div class="list-item-content">
+                        <strong class="list-item-title">${escapeHtml(item.title)}</strong>
+                        ${item.description ? `<p class="list-item-desc">${escapeHtml(item.description)}</p>` : ""}
+                    </div>
+                </div>
+            `;
+        });
+        content += `</div>`;
+    }
+
+    // Мотивации
+    if (section.motivations && section.motivations.length) {
+        content += `<div class="motivations-list">`;
+        section.motivations.forEach(m => {
+            content += `
+                <div class="motivation-item">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M5 7l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                    <span>${escapeHtml(m)}</span>
+                </div>
+            `;
+        });
+        content += `</div>`;
+    }
+
+    card.innerHTML = content;
+    return card;
+}
+
+// Анимация прогресс-баров после рендера
+function animateProgressBars() {
+    setTimeout(() => {
+        document.querySelectorAll(".trait-fill").forEach(bar => {
+            bar.style.width = bar.dataset.width;
+        });
+    }, 300);
+}
+
+// Наблюдатель за появлением результатов
+const observer = new MutationObserver(() => {
+    const bars = document.querySelectorAll(".trait-fill");
+    if (bars.length > 0) {
+        animateProgressBars();
+    }
+});
+observer.observe(document.body, {childList: true, subtree: true});
+
+// Копировать результат
+function copyResult() {
+    if (!currentResult) return;
+    let text = `АНАЛИЗ ЛИЧНОСТИ — Guga AI\n${"=".repeat(40)}\n\n`;
+
+    if (currentResult.summary) {
+        text += `РЕЗЮМЕ:\n${currentResult.summary}\n\n`;
+    }
+
+    const keys = [
+        "cognitive_style", "personality_traits",
+        "strengths", "weaknesses",
+        "hidden_motivations", "recommendations"
+    ];
+
+    keys.forEach(key => {
+        const s = currentResult[key];
+        if (!s) return;
+        text += `${(s.title || key).toUpperCase()}\n${"-".repeat(30)}\n`;
+        if (s.description) text += `${s.description}\n`;
+        if (s.keywords) text += `Ключевые слова: ${s.keywords.join(", ")}\n`;
+        if (s.traits) s.traits.forEach(t => { text += `• ${t.name}: ${t.level}%\n`; });
+        if (s.items) s.items.forEach(i => { text += `• ${i.title}: ${i.description || ""}\n`; });
+        if (s.motivations) s.motivations.forEach(m => { text += `• ${m}\n`; });
+        text += "\n";
+    });
+
+    navigator.clipboard.writeText(text).then(() => {
+        showToast("Результат скопирован в буфер обмена");
+    }).catch(() => {
+        showToast("Не удалось скопировать текст");
+    });
+}
+
+// Скачать PDF
+async function downloadPDF() {
+    if (!currentResult) return;
+
+    const btn = document.getElementById("pdfBtn");
+    btn.disabled     = true;
+    btn.style.opacity = "0.6";
+
+    try {
+        const response = await fetch("/api/generate-pdf", {
+            method:  "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                result:     currentResult,
+                input_text: currentInputText
+            })
+        });
+
+        if (!response.ok) {
+            const data = await response.json();
+            throw new Error(data.error || "Ошибка генерации PDF");
+        }
+
+        const blob = await response.blob();
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement("a");
+        a.href     = url;
+        a.download = "guga-ai-analysis.pdf";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("PDF успешно скачан");
+
+    } catch (err) {
+        showToast(err.message || "Ошибка при скачивании PDF");
+    } finally {
+        btn.disabled      = false;
+        btn.style.opacity = "1";
+    }
+}
+
+// Сброс анализа
+function resetAnalysis() {
+    document.getElementById("analysisText").value = "";
+    document.getElementById("charCount").textContent = "0";
+    hideResults();
+    hideError();
+    currentResult     = null;
+    currentAnalysisId = null;
+    currentInputText  = "";
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+// Toast уведомление
+function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("toast--show");
+    setTimeout(() => toast.classList.remove("toast--show"), 3000);
+}
+
+// Экранирование HTML
+function escapeHtml(str) {
+    if (!str) return "";
+    return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// SVG иконки для карточек
+function cognitiveIcon() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2C7 2 4.5 4.5 4.5 7.5c0 2 1 3.7 2.5 4.7V14h6v-1.8c1.5-1 2.5-2.7 2.5-4.7C15.5 4.5 13 2 10 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M7 14v1.5a1 1 0 001 1h4a1 1 0 001-1V14" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M8.5 8.5h3M10 7v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+}
+function traitsIcon() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+}
+function strengthsIcon() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2l2.2 5.2L18 7.6l-4.4 3.9 1.4 5.5L10 14.3l-5 2.7 1.4-5.5L2 7.6l5.8-.4L10 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>`;
+}
+function weaknessesIcon() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 6v5M10 14h.01" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+}
+function motivationsIcon() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 3v2M10 15v2M3 10H1M19 10h-2M5.1 5.1L3.7 3.7M16.3 16.3l-1.4-1.4M5.1 14.9l-1.4 1.4M16.3 3.7l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.3"/>
+    </svg>`;
+}
+function recommendIcon() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 10h12M4 6h12M4 14h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+}
+</script>
+
+</body>
+</html>

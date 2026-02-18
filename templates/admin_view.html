@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ #{{ analysis.id }} — Guga AI Admin</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-body">
+
+<!-- Шапка -->
+<header class="admin-header">
+    <div class="admin-header-inner">
+        <div class="admin-logo">
+            <a href="/admin"
+               style="color:white; text-decoration:none; display:flex; align-items:center; gap:10px;">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" stroke="white" stroke-width="1.5"/>
+                    <path d="M8 14 C8 10, 12 7, 14 10 C16 7, 20 10, 20 14
+                             C20 18, 14 21, 14 21 C14 21, 8 18, 8 14Z" fill="white"/>
+                    <circle cx="14" cy="11" r="2" fill="#1a1a2e"/>
+                </svg>
+                <span>Guga AI Admin</span>
+            </a>
+        </div>
+        <a href="/admin" class="admin-link-btn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M9 12L4 7l5-5" stroke="currentColor"
+                      stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            Назад
+        </a>
+    </div>
+</header>
+
+<div class="admin-view-layout">
+
+    <!-- Заголовок страницы -->
+    <div class="admin-view-header">
+        <h1>Анализ #{{ analysis.id }}</h1>
+        <div class="analysis-meta">
+            <span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M7 4v3.5l2 1" stroke="currentColor"
+                          stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                {{ analysis.created_at }}
+            </span>
+            <span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <rect x="1" y="3" width="12" height="9" rx="1.5"
+                          stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M1 6h12" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                {{ analysis.ip_address }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Исходный текст -->
+    <div class="admin-card" style="margin-bottom:20px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4h12M2 8h12M2 12h8"
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Исходный текст
+            </h3>
+        </div>
+        <div class="source-text-box">{{ analysis.input_text }}</div>
+    </div>
+
+    <!-- Резюме -->
+    {% if result.summary %}
+    <div class="admin-card" style="margin-bottom:20px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2l2 5h5l-4 3 1.5 5L8 12l-4.5 3L5 10 1 7h5L8 2z"
+                          stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                </svg>
+                Общее резюме
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            <p style="color:#374151; line-height:1.75; font-size:14px;">
+                {{ result.summary }}
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Когнитивный стиль -->
+    {% if result.cognitive_style %}
+    <div class="admin-card" style="margin-bottom:16px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <span class="result-card-icon result-card-icon--blue"
+                      style="width:24px;height:24px;border-radius:6px;
+                             display:inline-flex;align-items:center;
+                             justify-content:center;margin-right:4px;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2C7 2 4.5 4.5 4.5 7.5c0 2 1 3.7 2.5 4.7V14h6v-1.8
+                                 c1.5-1 2.5-2.7 2.5-4.7C15.5 4.5 13 2 10 2z"
+                              stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                {{ result.cognitive_style.title }}
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            {% if result.cognitive_style.description %}
+            <p style="color:#374151; line-height:1.75; font-size:14px; margin-bottom:14px;">
+                {{ result.cognitive_style.description }}
+            </p>
+            {% endif %}
+            {% if result.cognitive_style.keywords %}
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                {% for kw in result.cognitive_style.keywords %}
+                <span class="keyword-tag">{{ kw }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Личностные черты -->
+    {% if result.personality_traits %}
+    <div class="admin-card" style="margin-bottom:16px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <span class="result-card-icon result-card-icon--purple"
+                      style="width:24px;height:24px;border-radius:6px;
+                             display:inline-flex;align-items:center;
+                             justify-content:center;margin-right:4px;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6"
+                              stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                {{ result.personality_traits.title }}
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            {% if result.personality_traits.description %}
+            <p style="color:#374151; line-height:1.75; font-size:14px; margin-bottom:16px;">
+                {{ result.personality_traits.description }}
+            </p>
+            {% endif %}
+            {% if result.personality_traits.traits %}
+            <div class="traits-list">
+                {% for trait in result.personality_traits.traits %}
+                <div class="trait-item">
+                    <div class="trait-header">
+                        <span class="trait-name">{{ trait.name }}</span>
+                        <span class="trait-value">{{ trait.level }}%</span>
+                    </div>
+                    <div class="trait-bar">
+                        <div class="trait-fill" style="width:{{ trait.level }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Сильные стороны -->
+    <!-- list_items — переименованный ключ items, чтобы избежать конфликта с dict.items() -->
+    {% if result.strengths %}
+    <div class="admin-card" style="margin-bottom:16px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <span class="result-card-icon result-card-icon--green"
+                      style="width:24px;height:24px;border-radius:6px;
+                             display:inline-flex;align-items:center;
+                             justify-content:center;margin-right:4px;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2l2.2 5.2L18 7.6l-4.4 3.9 1.4 5.5L10 14.3
+                                 l-5 2.7 1.4-5.5L2 7.6l5.8-.4L10 2z"
+                              stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                {{ result.strengths.title }}
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            {% if result.strengths.list_items %}
+            <div class="items-list">
+                {% for item in result.strengths.list_items %}
+                <div class="list-item">
+                    <div class="list-item-dot"
+                         style="background:#10b981; margin-top:6px; flex-shrink:0;">
+                    </div>
+                    <div class="list-item-content">
+                        <strong class="list-item-title">{{ item.title }}</strong>
+                        {% if item.description %}
+                        <p class="list-item-desc">{{ item.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color:#9ca3af; font-size:13px;">Данные недоступны</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Слабые стороны -->
+    {% if result.weaknesses %}
+    <div class="admin-card" style="margin-bottom:16px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <span class="result-card-icon result-card-icon--amber"
+                      style="width:24px;height:24px;border-radius:6px;
+                             display:inline-flex;align-items:center;
+                             justify-content:center;margin-right:4px;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M10 6v5M10 14h.01"
+                              stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                {{ result.weaknesses.title }}
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            {% if result.weaknesses.list_items %}
+            <div class="items-list">
+                {% for item in result.weaknesses.list_items %}
+                <div class="list-item">
+                    <div class="list-item-dot"
+                         style="background:#f59e0b; margin-top:6px; flex-shrink:0;">
+                    </div>
+                    <div class="list-item-content">
+                        <strong class="list-item-title">{{ item.title }}</strong>
+                        {% if item.description %}
+                        <p class="list-item-desc">{{ item.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color:#9ca3af; font-size:13px;">Данные недоступны</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Скрытые мотивации -->
+    {% if result.hidden_motivations %}
+    <div class="admin-card" style="margin-bottom:16px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <span class="result-card-icon result-card-icon--rose"
+                      style="width:24px;height:24px;border-radius:6px;
+                             display:inline-flex;align-items:center;
+                             justify-content:center;margin-right:4px;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 3v2M10 15v2M3 10H1M19 10h-2"
+                              stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                        <circle cx="10" cy="10" r="3.5"
+                                stroke="currentColor" stroke-width="1.3"/>
+                    </svg>
+                </span>
+                {{ result.hidden_motivations.title }}
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            {% if result.hidden_motivations.description %}
+            <p style="color:#374151; line-height:1.75; font-size:14px; margin-bottom:16px;">
+                {{ result.hidden_motivations.description }}
+            </p>
+            {% endif %}
+            {% if result.hidden_motivations.motivations %}
+            <div class="motivations-list">
+                {% for m in result.hidden_motivations.motivations %}
+                <div class="motivation-item">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+                         style="color:#10b981; flex-shrink:0;">
+                        <circle cx="7" cy="7" r="6"
+                                stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M5 7l2 2 3-3"
+                              stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                    <span style="font-size:14px; color:#374151;">{{ m }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Рекомендации -->
+    {% if result.recommendations %}
+    <div class="admin-card" style="margin-bottom:16px;">
+        <div class="admin-card-header">
+            <h3 class="admin-card-title">
+                <span class="result-card-icon result-card-icon--teal"
+                      style="width:24px;height:24px;border-radius:6px;
+                             display:inline-flex;align-items:center;
+                             justify-content:center;margin-right:4px;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10h12M4 6h12M4 14h8"
+                              stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                {{ result.recommendations.title }}
+            </h3>
+        </div>
+        <div style="padding:18px 22px;">
+            {% if result.recommendations.list_items %}
+            <div class="items-list">
+                {% for item in result.recommendations.list_items %}
+                <div class="list-item">
+                    <div class="list-item-dot"
+                         style="background:#14b8a6; margin-top:6px; flex-shrink:0;">
+                    </div>
+                    <div class="list-item-content">
+                        <strong class="list-item-title">{{ item.title }}</strong>
+                        {% if item.description %}
+                        <p class="list-item-desc">{{ item.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color:#9ca3af; font-size:13px;">Данные недоступны</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Кнопка назад -->
+    <div style="text-align:center; padding:20px 0 40px;">
+        <a href="/admin" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 13L5 8l5-5" stroke="currentColor"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Вернуться к списку
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
